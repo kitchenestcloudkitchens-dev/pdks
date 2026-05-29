@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6366f1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PDKS" />
+
+  <title>PDKS</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Loading ────────────────────────────────────────── -->
+  <section id="screen-loading" class="screen active">
+    <div class="spinner"></div>
+    <p class="loading-text">Yükleniyor…</p>
+  </section>
+
+  <!-- ── Picker ─────────────────────────────────────────── -->
+  <section id="screen-picker" class="screen">
+    <div class="brand">
+      <div class="brand-icon">🏢</div>
+      <span class="brand-name">PDKS</span>
+    </div>
+    <h1 class="picker-title">Merhaba! Sen kimsin?</h1>
+    <p class="picker-subtitle">Adınıza bir kez dokunun, bir daha sorulmaz.</p>
+    <div id="member-grid" class="member-grid"></div>
+  </section>
+
+  <!-- ── Confirmation ───────────────────────────────────── -->
+  <section id="screen-confirmation" class="screen">
+    <div class="confirm-card">
+      <div id="confirm-badge" class="direction-badge in">🏢</div>
+      <div id="confirm-name"      class="confirm-name">—</div>
+      <div id="confirm-direction" class="confirm-direction in">Giriş</div>
+      <div id="confirm-time"      class="confirm-time">—</div>
+      <div class="confirm-success-icon">
+        <span>✓</span> Kayıt başarıyla oluşturuldu
+      </div>
+    </div>
+    <div class="confirm-actions">
+      <button id="btn-not-you" class="btn-not-you">Ben değilim?</button>
+    </div>
+  </section>
+
+  <!-- ── Error ──────────────────────────────────────────── -->
+  <section id="screen-error" class="screen">
+    <div class="error-icon">⚠️</div>
+    <h2 class="error-title">Bir hata oluştu</h2>
+    <p  id="error-message" class="error-message">Bilinmeyen hata.</p>
+    <button id="btn-retry" class="btn btn-primary w-full" style="margin-top:8px">
+      Tekrar Dene
+    </button>
+  </section>
+
+  <!-- ── Admin ──────────────────────────────────────────── -->
+  <section id="screen-admin" class="screen">
+    <div class="admin-header">
+      <h2 class="admin-title">Ekip Yönetimi</h2>
+      <button id="btn-admin-back" class="btn-icon" title="Geri">←</button>
+    </div>
+
+    <form id="admin-add-form" class="admin-add-form">
+      <input
+        id="admin-input-name"
+        class="input-text"
+        type="text"
+        placeholder="Yeni üye adı"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="words"
+        spellcheck="false"
+        maxlength="60"
+      />
+      <button type="submit" class="btn btn-primary" style="width:auto;padding:12px 18px">
+        Ekle
+      </button>
+    </form>
+
+    <div id="admin-member-list" class="member-list"></div>
+  </section>
+
+</div><!-- /#app -->
+
+<!-- ── PIN Modal ──────────────────────────────────────────── -->
+<div id="modal-pin" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div style="font-size:2rem">🔒</div>
+    <h3 class="modal-title">Admin Girişi</h3>
+    <p class="modal-subtitle">Devam etmek için PIN kodunu girin.</p>
+
+    <form id="pin-form" style="width:100%;display:flex;flex-direction:column;gap:12px">
+      <input
+        id="pin-input"
+        class="input-pin"
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="8"
+        placeholder="••••"
+        autocomplete="off"
+      />
+      <span id="pin-error" class="pin-error"></span>
+      <button type="submit" class="btn btn-primary">Giriş</button>
+    </form>
+
+    <button id="pin-cancel" class="btn btn-secondary">İptal</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#6366f1"/>
+  <!-- Building shape -->
+  <rect x="136" y="160" width="240" height="260" rx="8" fill="white" opacity="0.15"/>
+  <rect x="156" y="180" width="200" height="240" rx="6" fill="white" opacity="0.2"/>
+  <!-- Door -->
+  <rect x="216" y="320" width="80" height="100" rx="8" fill="#0f172a" opacity="0.7"/>
+  <circle cx="284" cy="372" r="6" fill="white" opacity="0.8"/>
+  <!-- Windows -->
+  <rect x="176" y="210" width="44" height="40" rx="5" fill="white" opacity="0.7"/>
+  <rect x="244" y="210" width="44" height="40" rx="5" fill="white" opacity="0.7"/>
+  <rect x="312" y="210" width="44" height="40" rx="5" fill="white" opacity="0.7"/>
+  <rect x="176" y="270" width="44" height="40" rx="5" fill="white" opacity="0.7"/>
+  <rect x="244" y="270" width="44" height="40" rx="5" fill="white" opacity="0.5"/>
+  <rect x="312" y="270" width="44" height="40" rx="5" fill="white" opacity="0.7"/>
+  <!-- Roof line -->
+  <rect x="116" y="152" width="280" height="16" rx="8" fill="white" opacity="0.9"/>
+  <!-- Arrow right (enter) -->
+  <path d="M370 340 L410 370 L370 400" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+  <line x1="370" y1="370" x2="420" y2="370" stroke="white" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+</svg>
